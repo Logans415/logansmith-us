@@ -13,56 +13,61 @@
   <meta property="og:description" content="Writing on security, homelab, and automation by Logan Smith.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logansmith.us/blog.html">
-  <meta property="og:image" content="https://logansmith.us/profile.jpg">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://logansmith.us/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logan Smith, Application Security Engineer, with his portrait and LS monogram">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://logansmith.us/blog.html">
   <link rel="alternate" type="application/rss+xml" title="Logan Smith — Blog" href="https://logansmith.us/feed.xml">
   <link rel="describedby" type="text/markdown" href="https://logansmith.us/llms.txt">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="header">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/" aria-label="Logan Smith home">
         <img src="ls-logo.png" alt="">
         <span>logan&nbsp;smith</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <ul class="nav-links" id="navLinks">
-        <li><a href="index.html#about">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
-        <li><a href="index.html#work">Work</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#work">Work</a></li>
         <li><a href="blog.html">Blog</a></li>
-        <li><a class="nav-cta" href="index.html#contact">Get in touch</a></li>
+        <li><a class="nav-cta" href="/#contact">Get in touch</a></li>
       </ul>
     </nav>
   </header>
 
-  <main class="page-top">
+  <main id="main" tabindex="-1" class="page-top">
     <section>
       <div class="container">
         <p class="label">writing</p>
-        <h2>Blog</h2>
+        <h1>Blog</h1>
         <p class="lead-2">Notes on security, homelab projects, and automation — written to be useful to the next person figuring the same thing out.</p>
         <div class="post-list">
           <a class="post-item" href="post-ai-layer-model.html">
-            <span class="date">2026-10-20</span>
-            <h3>The AI Layer Model: a shared map for AI systems</h3>
+            <time class="date" datetime="2026-10-20">2026-10-20</time>
+            <h2>The AI Layer Model: a shared map for AI systems</h2>
             <p>Why I built a nine-layer reference model to place AI tools, understand how they fit together, and approach their security.</p>
             <span class="more">read →</span>
           </a>
           <a class="post-item" href="post-wix-to-github.html">
-            <span class="date">2026-06-21</span>
-            <h3>Migrating logansmith.us off Wix to GitHub Pages (without breaking email)</h3>
+            <time class="date" datetime="2026-06-21">2026-06-21</time>
+            <h2>Migrating logansmith.us off Wix to GitHub Pages (without breaking email)</h2>
             <p>How I dropped a $204/year subscription, moved to free static hosting, and kept Mailgun/Proton email flowing the whole time.</p>
             <span class="more">read →</span>
           </a>
           <a class="post-item" href="post-welcome.html">
-            <span class="date">2026-06-21</span>
-            <h3>Hello, world (again)</h3>
-            <p>Why I rebuilt this site, and what I plan to write about going forward.</p>
+            <time class="date" datetime="2026-06-21">2026-06-21</time>
+            <h2>Hello, world (again)</h2>
+            <p>Why I rebuilt this site, and what I plan to write about — security notes, homelab adventures, and automation.</p>
             <span class="more">read →</span>
           </a>
         </div>
@@ -72,10 +77,10 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>© <span id="year"></span> Logan Smith · Orange County, CA</span>
+      <span>© <span id="year">2026</span> Logan Smith · Orange County, CA</span>
       <span>Built static · hosted on GitHub Pages · <a href="/acceptable-use.html">acceptable use</a> · <a href="https://github.com/Logans415/logansmith-us" target="_blank" rel="noopener">view source</a></span>
     </div>
   </footer>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

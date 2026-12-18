@@ -1,12 +1,10 @@
 # Security Policy
 
-This repository holds the source of [logansmith.us](https://logansmith.us) — a personal, static website. It has no backend, no user accounts, and no data collection, so the realistic issue surface is small. Reports are still welcome.
+This repository holds the source of [logansmith.us](https://logansmith.us) — a personal, static website. The site has no application backend, user accounts, analytics, or tracking scripts. GitHub Pages logs visitors’ IP addresses for security.
 
 ## Reporting a vulnerability
 
-Preferred: **[open a private security advisory](https://github.com/Logans415/logansmith-us/security/advisories/new)** on this repository.
-
-Alternative: email **Contact@logansmith.us**.
+Please **[open a private security advisory](https://github.com/Logans415/logansmith-us/security/advisories/new)** on GitHub if possible. You can also email me at **Contact@logansmith.us**.
 
 The machine-readable version of this policy is published at
 [logansmith.us/.well-known/security.txt](https://logansmith.us/.well-known/security.txt) ([RFC 9116](https://www.rfc-editor.org/info/rfc9116/)).

@@ -7,6 +7,6 @@
   "theme_color": "#0a0e14",
   "icons": [
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "/favicon.png", "sizes": "any", "type": "image/png" }
+    { "src": "/favicon.png", "sizes": "128x128", "type": "image/png" }
   ]
 }
