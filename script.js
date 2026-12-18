@@ -65,17 +65,18 @@
     }
   }
 
-  // A fresh QR visit can land behind the header while earlier content is settling.
+  // Let the browser restore the scroll position before checking a fresh QR visit.
   var contact = document.getElementById("contact");
   if (contact && header && window.location.hash === "#contact") {
-    window.addEventListener("load", function () {
-      window.requestAnimationFrame(function () {
+    window.addEventListener("pageshow", function () {
+      window.setTimeout(function () {
         if (window.location.hash !== "#contact") return;
         var top = contact.getBoundingClientRect().top;
-        if (top < header.getBoundingClientRect().bottom) {
-          contact.scrollIntoView({ block: "start", behavior: "instant" });
+        var clearance = header.getBoundingClientRect().bottom;
+        if (top < clearance) {
+          window.scrollTo({ top: window.scrollY + top - clearance - 16, behavior: "instant" });
         }
-      });
+      }, 0);
     }, { once: true });
   }
 
