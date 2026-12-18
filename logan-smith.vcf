@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Smith;Logan;;;
+FN:Logan Smith
+TITLE:Application Security Engineer
+EMAIL;TYPE=INTERNET:Contact@logansmith.us
+URL:https://logansmith.us/
+URL:https://www.linkedin.com/in/certified-nerd/
+URL:https://github.com/Logans415
+END:VCARD
