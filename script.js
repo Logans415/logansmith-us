@@ -6,63 +6,44 @@
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  // Mobile nav toggle
+  // Leave all links available if the menu cannot initialize.
+  var header = document.getElementById("header");
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
-  if (toggle && links) {
+  if (header && toggle && links) {
+    var mobile = window.matchMedia("(max-width: 760px)");
+    function setMenu(open) {
+      links.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    function closeOutside(event) {
+      if (!header.contains(event.target)) setMenu(false);
+    }
     toggle.addEventListener("click", function () {
-      var open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      setMenu(!links.classList.contains("open"));
     });
-    links.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") {
-        links.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+    links.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && links.classList.contains("open")) {
+        setMenu(false);
+        toggle.focus();
       }
     });
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    if (mobile.addEventListener) mobile.addEventListener("change", function () { setMenu(false); });
+    header.classList.add("menu-ready");
   }
 
   // Sticky header border on scroll
-  var header = document.getElementById("header");
   if (header) {
     var onScroll = function () {
       header.classList.toggle("scrolled", window.scrollY > 8);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  var reduce = window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Typing effect
-  var typed = document.getElementById("typed");
-  if (typed) {
-    var roles = [
-      "Security Engineer",
-      "Builder & automator",
-      "Homelab tinkerer",
-      "Lifelong learner"
-    ];
-    if (reduce) {
-      typed.textContent = roles[0];
-    } else {
-      var ri = 0, ci = 0, deleting = false;
-      var tick = function () {
-        var word = roles[ri];
-        typed.textContent = word.slice(0, ci);
-        if (!deleting && ci < word.length) {
-          ci++; setTimeout(tick, 70);
-        } else if (!deleting && ci === word.length) {
-          deleting = true; setTimeout(tick, 1500);
-        } else if (deleting && ci > 0) {
-          ci--; setTimeout(tick, 35);
-        } else {
-          deleting = false; ri = (ri + 1) % roles.length; setTimeout(tick, 300);
-        }
-      };
-      tick();
-    }
   }
 
   // A QR visit can shift when a mobile browser restores scroll or reflows the page.
@@ -125,16 +106,16 @@
     });
   }
 
-  // Scroll reveal
-  var revealEls = document.querySelectorAll(".reveal");
-  if (reduce || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  // Enhance content on entry. A delayed or failed observer never hides it.
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          observer.unobserve(entry.target);
+        }
       });
     }, { threshold: 0.12 });
-    revealEls.forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".reveal").forEach(function (el) { observer.observe(el); });
   }
 })();

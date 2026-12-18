@@ -3,23 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Logan Smith — Security Engineer</title>
+  <title>Logan Smith — Application Security Engineer</title>
   <meta name="description" content="Logan Smith — Application Security Engineer based in Orange County, CA. Defensive security, automation, homelab, and writing about how it all works.">
   <meta name="theme-color" content="#0a0e14">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <meta property="og:title" content="Logan Smith — Security Engineer">
-  <meta property="og:description" content="Defensive security, automation, and homelab notes from Orange County, CA.">
+  <meta property="og:title" content="Logan Smith — Application Security Engineer">
+  <meta property="og:description" content="Save my contact info, see what I build, or ask me about AppSec, automation, and my homelab.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://logansmith.us/">
-  <meta property="og:image" content="https://logansmith.us/profile.jpg">
-  <meta property="og:image:alt" content="Portrait of Logan Smith">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://logansmith.us/social-preview.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logan Smith, Application Security Engineer, with his portrait and LS monogram">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://logansmith.us/">
   <link rel="alternate" type="application/rss+xml" title="Logan Smith — Blog" href="https://logansmith.us/feed.xml">
   <link rel="describedby" type="text/markdown" href="https://logansmith.us/llms.txt">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=7">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,13 +41,14 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="header">
     <nav class="nav" aria-label="Primary">
       <a class="brand" href="/" aria-label="Logan Smith home">
         <img src="ls-logo.png" alt="">
         <span>logan&nbsp;smith</span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
       <ul class="nav-links" id="navLinks">
@@ -57,15 +61,15 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <!-- HERO -->
     <section class="hero" id="top">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="container">
-        <p class="hero-kicker">$ whoami<span class="blink">_</span></p>
+        <p class="hero-kicker">$ whoami<span class="blink" aria-hidden="true">_</span></p>
         <h1>Logan <span class="grad">Smith</span></h1>
-        <div class="typed-wrap"><span class="typed" id="typed"></span><span class="cursor">▋</span></div>
-        <p class="lead">I'm a security engineer focused on defensive security, automation, and making good security practical. I build tools, harden systems, break things on purpose, and write about how it all works.</p>
+        <p class="hero-role">Application Security Engineer</p>
+        <p class="lead">I build tools that help teams catch security issues and automate the repetitive stuff. At home, I run a homelab, break things on purpose, and write about what I learn.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="blog.html">Read the blog</a>
           <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -157,32 +161,46 @@
         <p class="lead-2">A high-level look — kept deliberately light on internal details.</p>
         <div class="work-grid">
           <article class="work-card reveal">
+            <div class="layer-map" role="img" aria-label="AI Layer Model. Systems, layers 7 through 9. Cognition, layers 3 through 6. Substrate, layers 1 through 2.">
+              <span>Systems <b>L7–9</b></span>
+              <span>Cognition <b>L3–6</b></span>
+              <span>Substrate <b>L1–2</b></span>
+            </div>
+            <div class="body">
+              <span class="work-tag">AI security</span>
+              <h3>AI Layer Model</h3>
+              <p>I mapped the parts of an AI system into nine layers so teams can see where a tool fits and who owns each security control.</p>
+              <p class="work-links"><a href="post-ai-layer-model.html">Read the introduction</a> · <a href="https://github.com/Logans415/ai-layer-model" target="_blank" rel="noopener">Explore on GitHub</a></p>
+            </div>
+          </article>
+          <article class="work-card reveal">
             <div class="thumb"><img src="hero.jpg" alt="A custom RGB-lit PC and homelab build" loading="lazy"></div>
             <div class="body">
               <span class="work-tag">Homelab</span>
               <h3>Homelab &amp; self-hosting</h3>
-              <p>A personal lab for running services, testing tooling, and learning defensive security hands-on — the best classroom I've found.</p>
+              <p>My test bench for self-hosting and defensive security. I try out new tools here and learn what it takes to keep my own services running.</p>
             </div>
           </article>
           <article class="work-card reveal">
             <div class="body">
               <span class="work-tag">Automation</span>
-              <h3>GitHub org orchestration</h3>
-              <p>A multi-org workflow with hardened defaults and scripts for repo creation, promotion, and auditing — security baked in from commit one.</p>
+              <h3>Managing GitHub organizations</h3>
+              <p>I wrote scripts to create and audit repositories across GitHub organizations, so each new project starts with the same security settings.</p>
             </div>
           </article>
           <article class="work-card reveal">
             <div class="body">
               <span class="work-tag">Tooling</span>
               <h3>Personal automation</h3>
-              <p>Small agents and scripts that quietly handle the repetitive stuff, from local events to savings — automation as a daily habit.</p>
+              <p>I build small scripts and agents to find local events and track savings. If I keep repeating a task, it usually ends up here.</p>
             </div>
           </article>
           <article class="work-card reveal">
             <div class="body">
               <span class="work-tag">This site</span>
               <h3>logansmith.us</h3>
-              <p>Rebuilt and migrated off a paid builder to free, fast static hosting — without touching email. <a href="post-wix-to-github.html">Read the writeup →</a></p>
+              <p>I moved this site from Wix to GitHub Pages and kept my domain and email working.</p>
+              <p class="work-links"><a href="post-wix-to-github.html">Read the migration notes</a></p>
             </div>
           </article>
           <article class="work-card reveal">
@@ -190,7 +208,7 @@
               <span class="work-tag">Career story</span>
               <h3>My Chipotle education story, featured by Guild</h3>
               <p>I shared my education and career journey as a featured participant in Chipotle and Guild's employee education campaign. Guild confirmed in December 2024 that the campaign received Silver recognition at the Anthem Awards.</p>
-              <p><a href="https://www.linkedin.com/feed/update/urn:li:share:7138941883589820416/">Watch my story</a> &middot; <a href="https://guild.com/insights/employee-education-transform-your-workforce">Read Guild's feature</a></p>
+              <p class="work-links"><a href="https://www.linkedin.com/feed/update/urn:li:share:7138941883589820416/">Watch my story</a> &middot; <a href="https://guild.com/insights/employee-education-transform-your-workforce">Read Guild's feature</a></p>
             </div>
           </article>
         </div>
@@ -204,19 +222,19 @@
         <h2>From the blog</h2>
         <div class="post-list">
           <a class="post-item reveal" href="post-ai-layer-model.html">
-            <span class="date">2026-10-20</span>
+            <time class="date" datetime="2026-10-20">2026-10-20</time>
             <h3>The AI Layer Model: a shared map for AI systems</h3>
             <p>Why I built a nine-layer reference model to place AI tools, understand how they fit together, and approach their security.</p>
             <span class="more">read →</span>
           </a>
           <a class="post-item reveal" href="post-wix-to-github.html">
-            <span class="date">2026-06-21</span>
+            <time class="date" datetime="2026-06-21">2026-06-21</time>
             <h3>Migrating logansmith.us off Wix to GitHub Pages (without breaking email)</h3>
             <p>How I dropped a $204/year subscription, moved to free static hosting, and kept Mailgun/Proton email flowing the whole time.</p>
             <span class="more">read →</span>
           </a>
           <a class="post-item reveal" href="post-welcome.html">
-            <span class="date">2026-06-21</span>
+            <time class="date" datetime="2026-06-21">2026-06-21</time>
             <h3>Hello, world (again)</h3>
             <p>Why I rebuilt this site, and what I plan to write about — security notes, homelab adventures, and automation.</p>
             <span class="more">read →</span>
@@ -283,11 +301,11 @@
 
   <footer class="site-footer">
     <div class="container">
-      <span>© <span id="year"></span> Logan Smith · Orange County, CA</span>
+      <span>© <span id="year">2026</span> Logan Smith · Orange County, CA</span>
       <span>Built static · hosted on GitHub Pages · <a href="/acceptable-use.html">acceptable use</a> · <a href="https://github.com/Logans415/logansmith-us" target="_blank" rel="noopener">view source</a></span>
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
