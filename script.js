@@ -65,6 +65,35 @@
     }
   }
 
+  // Share the public destination even from a preview or a URL with tracking parameters.
+  var share = document.getElementById("share-card");
+  if (share) {
+    var cardURL = document.getElementById("card-url");
+    var status = document.getElementById("share-status");
+    share.hidden = false;
+    share.addEventListener("click", async function () {
+      status.textContent = "";
+      cardURL.hidden = true;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Logan Smith — Application Security Engineer", url: cardURL.value });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(cardURL.value);
+        status.textContent = "Card link copied.";
+      } catch {
+        status.textContent = "Copy this link to share my card.";
+        cardURL.hidden = false;
+        cardURL.focus();
+        cardURL.select();
+      }
+    });
+  }
+
   // Scroll reveal
   var revealEls = document.querySelectorAll(".reveal");
   if (reduce || !("IntersectionObserver" in window)) {
