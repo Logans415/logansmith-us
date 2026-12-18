@@ -65,18 +65,34 @@
     }
   }
 
-  // Let the browser restore the scroll position before checking a fresh QR visit.
+  // A QR visit can shift when a mobile browser restores scroll or reflows the page.
+  // Only correct startup shifts. The first visitor input always takes precedence.
   var contact = document.getElementById("contact");
   if (contact && header && window.location.hash === "#contact") {
-    window.addEventListener("pageshow", function () {
-      window.setTimeout(function () {
-        if (window.location.hash !== "#contact") return;
-        var top = contact.getBoundingClientRect().top;
-        var clearance = header.getBoundingClientRect().bottom;
-        if (top < clearance) {
-          window.scrollTo({ top: window.scrollY + top - clearance - 16, behavior: "instant" });
-        }
-      }, 0);
+    var inputs = ["pointerdown", "touchstart", "wheel", "keydown", "hashchange", "pagehide"];
+    var active = true;
+    function stopAligning() {
+      active = false;
+      inputs.forEach(function (event) { window.removeEventListener(event, stopAligning); });
+      window.removeEventListener("scroll", alignCard);
+      window.removeEventListener("resize", alignCard);
+    }
+    function alignCard() {
+      if (!active || window.location.hash !== "#contact") return;
+      var offset = contact.getBoundingClientRect().top - header.getBoundingClientRect().bottom - 16;
+      if (Math.abs(offset) > 2) {
+        window.scrollTo({ top: window.scrollY + offset, behavior: "instant" });
+      }
+    }
+    inputs.forEach(function (event) {
+      window.addEventListener(event, stopAligning, { passive: true });
+    });
+    window.addEventListener("pageshow", function (event) {
+      if (!active || event.persisted) return stopAligning();
+      window.addEventListener("scroll", alignCard, { passive: true });
+      window.addEventListener("resize", alignCard);
+      window.setTimeout(stopAligning, 1500);
+      alignCard();
     }, { once: true });
   }
 
