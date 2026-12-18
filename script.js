@@ -65,6 +65,20 @@
     }
   }
 
+  // A fresh QR visit can land behind the header while earlier content is settling.
+  var contact = document.getElementById("contact");
+  if (contact && header && window.location.hash === "#contact") {
+    window.addEventListener("load", function () {
+      window.requestAnimationFrame(function () {
+        if (window.location.hash !== "#contact") return;
+        var top = contact.getBoundingClientRect().top;
+        if (top < header.getBoundingClientRect().bottom) {
+          contact.scrollIntoView({ block: "start", behavior: "instant" });
+        }
+      });
+    }, { once: true });
+  }
+
   // Share the public destination even from a preview or a URL with tracking parameters.
   var share = document.getElementById("share-card");
   if (share) {
